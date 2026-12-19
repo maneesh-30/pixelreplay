@@ -1,0 +1,165 @@
+/* A desktop tape recorder from around 1960: pale metal, black lettering, a
+   speaker grille, and one orange control for the thing that matters. */
+:root {
+  --room: #b9bdb9;
+  --case: #e4e5e2;
+  --key: #f6f6f4;
+  --ink: #1d1d1b;
+  --ink-soft: #55564f;
+  --line: #a3a59f;
+  --orange: #e8590c;
+  --orange-deep: #b34102;
+  --cell-line: #d9dad6;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--room);
+  color: var(--ink);
+  font: 15px/1.4 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+}
+h1, p, fieldset { margin: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+
+main {
+  --board: min(600px, calc(100vh - 250px));
+  display: grid;
+  grid-template-columns: max(360px, var(--board)) 300px;
+  gap: 24px 30px;
+  padding: 28px;
+  background: var(--case);
+  border-radius: 14px;
+  box-shadow: 0 2px 0 #fff inset, 0 16px 36px #3c403c66;
+}
+
+/* Board */
+#grid {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  aspect-ratio: 1;
+  width: 100%;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none; /* drawing must not scroll the page */
+  cursor: crosshair;
+}
+#grid.locked { cursor: not-allowed; border-color: var(--orange); }
+.cell { aspect-ratio: 1; box-shadow: inset -1px -1px 0 var(--cell-line); }
+.cell.filled { box-shadow: none; }
+#grid:not(.locked) .cell:hover { outline: 2px solid var(--ink); outline-offset: -2px; }
+.cell.cursor { outline: 3px solid var(--orange); outline-offset: -2px; position: relative; z-index: 1; box-shadow: 0 0 0 2px #fff; }
+
+/* Panel */
+.panel { display: flex; flex-direction: column; gap: 20px; }
+/* The grille fills the space under the name. */
+header { padding-bottom: 72px; background: radial-gradient(circle, #3a3b37 0 2.2px, #0000 2.7px) left bottom / 12.5px 12px; }
+h1 { font-size: 27px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
+h1, header p { background: var(--case); padding-right: 8px; }
+header p { color: var(--ink-soft); padding-bottom: 12px; }
+
+button { font: inherit; color: var(--ink); cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+#tools button, .board-actions button, .transport > button, #speeds span {
+  min-height: 40px;
+  padding: 6px 14px;
+  background: var(--key);
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+}
+#tools button:hover:enabled, .board-actions button:hover:enabled, .transport > button:hover:enabled { background: #fff; }
+#tools button:active:enabled, .board-actions button:active:enabled, .transport > button:active:enabled { border-bottom-width: 1px; margin-top: 2px; min-height: 38px; }
+main button:disabled { opacity: .45; }
+
+#drawing { display: grid; gap: 16px; }
+#drawing:disabled { opacity: .5; }
+#drawing:disabled button { opacity: 1; }
+#tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+#tools button { padding: 6px 4px; }
+#tools [aria-pressed="true"] { background: var(--ink) !important; color: #fff; border-color: var(--ink); }
+
+#palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; }
+.swatch {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #0005;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+.swatch:hover:enabled { transform: scale(1.08); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--case), 0 0 0 6px var(--ink); }
+.custom { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.custom input { width: 46px; height: 34px; padding: 2px; background: var(--key); border: 1px solid var(--line); border-radius: 5px; cursor: pointer; }
+.custom output { margin-left: auto; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.board-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#message { min-height: 42px; color: var(--ink-soft); }
+
+/* Tape */
+.deck { grid-column: 1 / -1; display: grid; gap: 14px; }
+#tape { position: relative; height: 62px; background: #2b2b28; border-radius: 5px; }
+#strokes { position: absolute; inset: 8px 10px; display: flex; align-items: center; }
+#strokes i { flex: 1 1 0; min-width: 0; max-height: 100%; background: #77786f; border: solid; border-width: 2px 1px 2px 0; border-color: #ffffff80 #2b2b28; }
+#strokes .erase { background: repeating-linear-gradient(135deg, #77786f 0 3px, #2b2b28 3px 6px); }
+#strokes .ahead { opacity: .25; }
+#position {
+  position: absolute;
+  inset: 0 8px;
+  width: calc(100% - 16px);
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  cursor: ew-resize;
+}
+#position:disabled { cursor: default; }
+#position::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 62px; background: var(--orange); box-shadow: 0 0 0 1px #2b2b28; border: 0; border-radius: 0; }
+#position::-webkit-slider-runnable-track { height: 62px; }
+#position::-moz-range-thumb { width: 4px; height: 62px; background: var(--orange); border: 0; border-radius: 0; }
+.empty #position { display: none; }
+#tape-empty { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; color: #e4e5e2; text-align: center; }
+#example { padding: 0; color: #ffa36b; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+#example:hover { color: #fff; }
+
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#replay { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 132px; margin-left: 10px; background: var(--orange-deep); border-color: #7e2d00; color: #fff; font-weight: 700; }
+#replay:hover:enabled { background: #c44a05; }
+.lamp { width: 0; height: 0; border: 7px solid #0000; border-left: 11px solid #fff; border-right: 0; }
+.playing .lamp { width: 12px; height: 12px; border: 0; background: #fff; }
+#speeds { display: flex; align-items: center; gap: 4px; margin-left: 14px; }
+#speeds legend { float: left; margin-right: 6px; padding: 0; }
+#speeds input { position: absolute; opacity: 0; }
+#speeds span { display: grid; place-items: center; min-width: 46px; padding: 4px 8px; cursor: pointer; }
+#speeds span:hover { background: #fff; }
+#speeds :checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+#speeds :focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+.counter { margin-left: auto; font-variant-numeric: tabular-nums; }
+.counter output { font-weight: 700; }
+
+@media (max-width: 780px) {
+  body { padding: 0; background: var(--case); }
+  main { --board: 100%; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 560px; padding: 14px; gap: 18px; border-radius: 0; box-shadow: none; }
+  /* Name, board, tape, then the tools, whatever box they sit in. */
+  .panel { display: contents; }
+  header { order: -1; padding-bottom: 0; background: none; }
+  .deck { order: 1; }
+  #drawing, .board-actions, #message { order: 2; }
+  #replay { margin-left: 0; flex: 1; }
+  #speeds { margin-left: 0; }
+  .counter { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .swatch:hover:enabled { transform: none; } }

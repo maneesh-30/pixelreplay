@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d6d8d5">
+  <meta name="description" content="Draw on a 16 by 16 grid, then play the drawing back like a tape. Plain HTML, CSS and JavaScript.">
+  <title>PixelReplay: 16×16 pixel recorder</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23e9eae7'/%3E%3Cpath d='M8 8h8v8H8zM16 16h8v8h-8z' fill='%23e8590c'/%3E%3Cpath d='M16 8h8v8h-8z' fill='%231d1d1b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main>
+    <div id="grid" tabindex="0" role="application" aria-label="16 by 16 pixel board. Arrow keys move, Space paints." aria-describedby="cursor-text"></div>
+    <p id="cursor-text" class="sr-only" aria-live="polite"></p>
+
+    <div class="panel">
+      <header>
+        <h1>PixelReplay</h1>
+        <p>16×16 pixel recorder</p>
+      </header>
+
+      <fieldset id="drawing">
+        <legend class="sr-only">Drawing tools</legend>
+        <div id="tools" role="group" aria-label="Tool">
+          <button type="button" value="brush" title="Brush (B)">Brush</button>
+          <button type="button" value="eraser" title="Eraser (E)">Eraser</button>
+          <button type="button" value="fill" title="Fill an area (F)">Fill</button>
+        </div>
+        <div id="palette" role="group" aria-label="Colour"></div>
+        <label class="custom">
+          <input type="color" id="custom">
+          Custom colour <output id="custom-value" for="custom"></output>
+        </label>
+      </fieldset>
+
+      <div class="board-actions">
+        <button type="button" id="clear">Clear board</button>
+        <button type="button" id="export">Export PNG</button>
+      </div>
+      <p id="message" role="status"></p>
+    </div>
+
+    <section class="deck" aria-label="Tape">
+      <div id="tape">
+        <div id="strokes" aria-hidden="true"></div>
+        <input type="range" id="position" min="0" max="0" value="0" step="1" aria-label="Position in the drawing">
+        <p id="tape-empty">Every stroke is recorded here. Draw something, or <button type="button" id="example">load an example</button></p>
+      </div>
+      <div class="transport">
+        <button type="button" id="undo" title="Undo (Ctrl+Z)">Undo</button>
+        <button type="button" id="redo" title="Redo (Ctrl+Y)">Redo</button>
+        <button type="button" id="replay"><span class="lamp" aria-hidden="true"></span><span id="replay-text">Replay</span></button>
+        <fieldset id="speeds">
+          <legend>Speed</legend>
+          <label><input type="radio" name="speed" value="1" checked><span>1x</span></label>
+          <label><input type="radio" name="speed" value="2"><span>2x</span></label>
+          <label><input type="radio" name="speed" value="4"><span>4x</span></label>
+        </fieldset>
+        <p class="counter">Stroke <output id="counter" for="position">000 / 000</output></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
