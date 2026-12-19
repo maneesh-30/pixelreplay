@@ -299,14 +299,13 @@ $('export').addEventListener('click', () => {
     context.fillStyle = value;
     context.fillRect((index % SIZE) * EXPORT_SCALE, Math.floor(index / SIZE) * EXPORT_SCALE, EXPORT_SCALE, EXPORT_SCALE);
   });
-  canvas.toBlob((blob) => {
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = 'pixelreplay.png';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    say(`Saved a ${canvas.width} by ${canvas.height} PNG.`);
-  });
+  // toBlob() can wait up to a second for a quiet moment. This is immediate, and
+  // the picture is small enough for it.
+  const link = document.createElement('a');
+  link.href = canvas.toDataURL('image/png');
+  link.download = 'pixelreplay.png';
+  link.click();
+  say(`Saved a ${canvas.width} by ${canvas.height} PNG.`);
 });
 
 /* ---------- Shortcuts ---------- */
