@@ -38,6 +38,7 @@ Built for Script Wars 2026 (Task 02) with plain HTML, CSS and JavaScript. No lib
 **Beyond the brief**
 - **The tape.** Each stroke is a block in its own colour, and taller if it covers more cells. Drag along it to go to any moment
 - Undo also brings back a cleared board, until you draw again or reload
+- **Mirror.** Draw one half and the other half draws itself, as a single undo step
 - Pausing a replay, and painting with the keyboard
 
 ### Keyboard
@@ -47,6 +48,7 @@ Built for Script Wars 2026 (Task 02) with plain HTML, CSS and JavaScript. No lib
 | Ctrl+Z | Undo |
 | Ctrl+Y or Ctrl+Shift+Z | Redo |
 | B / E / F | Brush / eraser / fill |
+| M | Turn mirror drawing on or off |
 | P | Pause or carry on with a replay |
 | Arrow keys, then Space | Move over the board and paint, when it is focused |
 

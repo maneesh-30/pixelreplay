@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CELL_COUNT, emptyBoard, History, SIZE, StrokeRecorder } from '../js/history.js';
-import { areaFrom, cellsBetween } from '../js/shapes.js';
+import { areaFrom, cellsBetween, mirrored } from '../js/shapes.js';
 import { createSchedule, Replayer } from '../js/replay.js';
 import { parse, serialise } from '../js/storage.js';
 import { exampleStrokes } from '../js/example.js';
@@ -160,6 +160,11 @@ test('changing speed mid-replay affects only the rest, and stop stops', () => {
   replayer.play([{ tool: 'brush', cells }]);
   run(1000);
   assert.deepEqual([seen.length, ended, replayer.isPlaying], [10, 1, false]);
+});
+
+test('mirroring keeps the row, swaps the side, and undoes itself', () => {
+  assert.deepEqual([0, 7, 16, 255].map(mirrored), [15, 8, 31, 240]);
+  for (let index = 0; index < CELL_COUNT; index++) assert.equal(mirrored(mirrored(index)), index);
 });
 
 test('saving and loading keeps the picture and both stacks', () => {

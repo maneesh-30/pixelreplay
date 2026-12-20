@@ -1,6 +1,6 @@
 /** Connects the board, the tools and the tape. */
 import { CELL_COUNT, emptyBoard, History, SIZE, StrokeRecorder } from './history.js';
-import { areaFrom, cellsBetween, toIndex } from './shapes.js';
+import { areaFrom, cellsBetween, mirrored, toIndex } from './shapes.js';
 import { Replayer } from './replay.js';
 import { load, save } from './storage.js';
 import { exampleStrokes } from './example.js';
@@ -90,7 +90,8 @@ function cellAt(event) {
 const startStroke = () => new StrokeRecorder(history.board, tool, tool === 'eraser' ? null : color);
 
 function paintCells(recorder, cells) {
-  for (const index of cells) if (recorder.paint(index)) showCell(index, recorder.color);
+  const all = $('mirror').checked ? cells.flatMap((index) => [index, mirrored(index)]) : cells;
+  for (const index of all) if (recorder.paint(index)) showCell(index, recorder.color);
 }
 
 function finishStroke(recorder) {
@@ -329,6 +330,7 @@ addEventListener('keydown', (event) => {
     return;
   }
   if (key === 'p' && !event.altKey && !event.repeat && replayer.isPlaying) togglePause();
+  if (key === 'm' && !event.altKey && canEdit()) $('mirror').checked = !$('mirror').checked;
   const name = { b: 'brush', e: 'eraser', f: 'fill' }[key];
   if (name && !event.altKey && !replayer.isPlaying) pickTool(name);
 });

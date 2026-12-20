@@ -4,6 +4,9 @@ import { SIZE } from './history.js';
 const isOnBoard = ({ column, row }) => column >= 0 && column < SIZE && row >= 0 && row < SIZE;
 export const toIndex = ({ column, row }) => row * SIZE + column;
 
+/** The cell at the same height on the other side of the middle. */
+export const mirrored = (index) => index + SIZE - 1 - 2 * (index % SIZE);
+
 /**
  * Every cell on the straight line between two points (Bresenham).
  *
