@@ -66,6 +66,17 @@ test('moving to any stroke and back gives the same board', () => {
   assert.deepEqual(history.board, final);
 });
 
+test('loading another drawing forgets the cleared one', () => {
+  const history = new History();
+  history.load({ undoStack: exampleStrokes(), redoStack: [] });
+  history.clear();
+  history.load({ undoStack: exampleStrokes(), redoStack: [] });
+  history.goTo(0);
+  assert.equal(history.canUndo, false);
+  assert.equal(history.undo(), false);
+  assert.equal(history.redoStack.length, exampleStrokes().length);
+});
+
 test('undo brings back a cleared board, until something new is painted', () => {
   const history = new History();
   paint(history, [1], RED);

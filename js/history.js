@@ -81,14 +81,16 @@ export class History {
   /** Empties the board and its history. Undo can bring both back. */
   clear() {
     if (!this.length) return;
-    this.#cleared = { undoStack: this.undoStack, redoStack: this.redoStack };
+    const { undoStack, redoStack } = this;
     this.load({ undoStack: [], redoStack: [] });
+    this.#cleared = { undoStack, redoStack };
   }
 
   /** Replaces the history and rebuilds the board from it, so they always agree. */
   load({ undoStack, redoStack }) {
     this.undoStack = undoStack;
     this.redoStack = redoStack;
+    this.#cleared = null;
     this.board = emptyBoard();
     for (const { cells } of undoStack) for (const { index, after } of cells) this.board[index] = after;
   }
@@ -96,7 +98,6 @@ export class History {
   #restoreCleared() {
     if (!this.#cleared) return false;
     this.load(this.#cleared);
-    this.#cleared = null;
     return true;
   }
 }

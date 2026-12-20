@@ -37,7 +37,7 @@ Built for Script Wars 2026 (Task 02) with plain HTML, CSS and JavaScript. No lib
 
 **Beyond the brief**
 - **The tape.** Each stroke is a block in its own colour, and taller if it covers more cells. Drag along it to go to any moment
-- Undo also brings back a cleared board
+- Undo also brings back a cleared board, until you draw again or reload
 - Painting with the keyboard
 
 ### Keyboard

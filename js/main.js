@@ -177,6 +177,7 @@ $('custom').addEventListener('input', () => pickColor($('custom').value));
 /* ---------- History and tape ---------- */
 
 function historyChanged() {
+  say(''); // whatever it said was about the board as it was before
   showBoard(history.board);
   renderTape();
   if (!save(history)) say('This browser would not save the picture, so it will be gone after a reload.');
@@ -184,7 +185,6 @@ function historyChanged() {
 
 function undo() {
   if (!canEdit() || !history.undo()) return;
-  say('');
   historyChanged();
 }
 
@@ -244,6 +244,7 @@ $('position').addEventListener('input', () => {
 
 /** Works during a replay too: the replay stops first, then the board is cleared. */
 $('clear').addEventListener('click', () => {
+  if (drag) return; // a second finger, while the first is still drawing
   stopReplay();
   history.clear();
   historyChanged();
@@ -251,6 +252,7 @@ $('clear').addEventListener('click', () => {
 });
 
 $('example').addEventListener('click', () => {
+  if (drag) return;
   history.load({ undoStack: exampleStrokes(), redoStack: [] });
   historyChanged();
   startReplay();
@@ -270,6 +272,8 @@ const replayer = new Replayer({
 function startReplay() {
   showBoard(emptyBoard());
   showPosition(0);
+  // Some browsers restore the chosen speed when the page is reloaded.
+  replayer.speed = Number($('speeds').querySelector(':checked').value);
   replayer.play(history.undoStack);
   say('');
   renderControls();
@@ -279,6 +283,7 @@ function stopReplay() {
   replayer.stop();
   showBoard(history.board);
   showPosition(history.undoStack.length);
+  say('');
   renderControls();
 }
 
