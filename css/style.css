@@ -102,7 +102,8 @@ main button:disabled { opacity: .45; }
 }
 .swatch:hover:enabled { transform: scale(1.08); }
 .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--case), 0 0 0 6px var(--ink); }
-.custom { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.custom { display: flex; align-items: center; gap: 10px; }
+.custom label { cursor: pointer; }
 .custom input { width: 46px; height: 34px; padding: 2px; background: var(--key); border: 1px solid var(--line); border-radius: 5px; cursor: pointer; }
 .custom output { margin-left: auto; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .board-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }

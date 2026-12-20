@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#d6d8d5">
   <meta name="description" content="Draw on a 16 by 16 grid, then play the drawing back like a tape. Plain HTML, CSS and JavaScript.">
   <title>PixelReplay: 16×16 pixel recorder</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23e9eae7'/%3E%3Cpath d='M8 8h8v8H8zM16 16h8v8h-8z' fill='%23e8590c'/%3E%3Cpath d='M16 8h8v8h-8z' fill='%231d1d1b'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='5'%20fill='%23e9eae7'/%3E%3Cpath%20d='M8%208h8v8H8zM16%2016h8v8h-8z'%20fill='%23e8590c'/%3E%3Cpath%20d='M16%208h8v8h-8z'%20fill='%231d1d1b'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
@@ -29,10 +29,11 @@
           <button type="button" value="fill" title="Fill an area (F)">Fill</button>
         </div>
         <div id="palette" role="group" aria-label="Colour"></div>
-        <label class="custom">
+        <div class="custom">
           <input type="color" id="custom">
-          Custom colour <output id="custom-value" for="custom"></output>
-        </label>
+          <label for="custom">Custom colour</label>
+          <output id="custom-value" for="custom"></output>
+        </div>
       </fieldset>
 
       <div class="board-actions">
