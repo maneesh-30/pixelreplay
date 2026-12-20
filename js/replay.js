@@ -23,6 +23,7 @@ export function createSchedule(strokes) {
 
 export class Replayer {
   speed = 1;
+  isPaused = false;
   #steps = [];
   #next = 0;
   #elapsed = 0;
@@ -52,14 +53,16 @@ export class Replayer {
   stop() {
     cancelAnimationFrame(this.#frame);
     this.#frame = 0;
+    this.isPaused = false;
   }
 
   /**
    * Time is added up frame by frame, multiplied by the speed of that moment.
-   * Changing the speed therefore only affects what is still to come.
+   * Changing the speed therefore only affects what is still to come, and a
+   * pause simply adds nothing.
    */
   #tick(now) {
-    this.#elapsed += Math.min(now - (this.#lastFrame ?? now), LONGEST_FRAME) * this.speed;
+    if (!this.isPaused) this.#elapsed += Math.min(now - (this.#lastFrame ?? now), LONGEST_FRAME) * this.speed;
     this.#lastFrame = now;
     while (this.#steps[this.#next]?.time <= this.#elapsed) this.onStep(this.#steps[this.#next++]);
     if (this.#next < this.#steps.length) {

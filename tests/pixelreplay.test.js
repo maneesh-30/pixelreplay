@@ -144,6 +144,10 @@ test('changing speed mid-replay affects only the rest, and stop stops', () => {
   replayer.play([{ tool: 'brush', cells }]);
   run(5 + 250 + 45 * 2);
   assert.deepEqual(seen, [0, 1, 2]);
+  replayer.isPaused = true;
+  run(1000);
+  assert.deepEqual([seen.length, replayer.isPlaying], [3, true], 'a pause holds the replay where it is');
+  replayer.isPaused = false;
   replayer.speed = 2;
   run(45);
   assert.deepEqual(seen, [0, 1, 2, 3, 4]);

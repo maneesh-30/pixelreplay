@@ -38,7 +38,7 @@ Built for Script Wars 2026 (Task 02) with plain HTML, CSS and JavaScript. No lib
 **Beyond the brief**
 - **The tape.** Each stroke is a block in its own colour, and taller if it covers more cells. Drag along it to go to any moment
 - Undo also brings back a cleared board, until you draw again or reload
-- Painting with the keyboard
+- Pausing a replay, and painting with the keyboard
 
 ### Keyboard
 
@@ -47,7 +47,24 @@ Built for Script Wars 2026 (Task 02) with plain HTML, CSS and JavaScript. No lib
 | Ctrl+Z | Undo |
 | Ctrl+Y or Ctrl+Shift+Z | Redo |
 | B / E / F | Brush / eraser / fill |
+| P | Pause or carry on with a replay |
 | Arrow keys, then Space | Move over the board and paint, when it is focused |
+
+## User stories
+
+Every story in the brief is done, with the optional ones:
+
+- [x] A 16×16 CSS Grid with one set of listeners on the parent
+- [x] Click or drag to paint, and let go outside the grid: the stroke still ends cleanly
+- [x] Colour palette, custom colour picker and eraser
+- [x] Undo and Redo buttons, plus Ctrl+Z and Ctrl+Y
+- [x] Painting after an undo clears the redo stack
+- [x] **Replay** plays the drawing from a blank grid, in the order it was made
+- [x] 1x, 2x and 4x speeds, with editing locked during a replay
+- [x] The drawing survives a reload, and **Clear board** empties it
+- [x] No console errors
+- [x] Optional: both flood fill and PNG export
+- [x] Undo, redo and replay data explained and both questions answered below
 
 ## How it works
 

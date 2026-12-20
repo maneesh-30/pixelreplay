@@ -275,7 +275,7 @@ function startReplay() {
   // Some browsers restore the chosen speed when the page is reloaded.
   replayer.speed = Number($('speeds').querySelector(':checked').value);
   replayer.play(history.undoStack);
-  say('');
+  say('Press P to pause.');
   renderControls();
 }
 
@@ -291,6 +291,10 @@ $('replay').addEventListener('click', () => {
   if (replayer.isPlaying) stopReplay();
   else if (!drag) startReplay();
 });
+function togglePause() {
+  replayer.isPaused = !replayer.isPaused;
+  say(replayer.isPaused ? 'Paused. Press P to carry on.' : 'Press P to pause.');
+}
 $('speeds').addEventListener('change', (event) => { replayer.speed = Number(event.target.value); });
 
 /* ---------- Export ---------- */
@@ -324,6 +328,7 @@ addEventListener('keydown', (event) => {
     else undo();
     return;
   }
+  if (key === 'p' && !event.altKey && !event.repeat && replayer.isPlaying) togglePause();
   const name = { b: 'brush', e: 'eraser', f: 'fill' }[key];
   if (name && !event.altKey && !replayer.isPlaying) pickTool(name);
 });
